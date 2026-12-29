@@ -1,0 +1,13 @@
+typedef struct AV_PAIR {
+  unsigned area;
+  unsigned volume;
+} area_volume_pair;
+
+area_volume_pair get_size(unsigned width, unsigned height, unsigned depth) {
+  
+    int a = 2 * (depth * width + depth * height + width * height);
+    int v = depth * width * height;
+  
+    return (area_volume_pair) { .area = a, .volume = v };
+
+}
